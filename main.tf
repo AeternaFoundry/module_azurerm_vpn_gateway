@@ -29,5 +29,15 @@ resource "azurerm_vpn_gateway" "vpn_gateways" {
       peer_weight = bgp_settings.value.peer_weight
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

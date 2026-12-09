@@ -18,6 +18,11 @@ Optional:
         - instance_1_bgp_peering_address (optional, block):
             - custom_ips (required)
         - peer_weight (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -38,6 +43,12 @@ EOT
         custom_ips = set(string)
       }))
       peer_weight = number
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
